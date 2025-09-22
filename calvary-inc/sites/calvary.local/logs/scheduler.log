@@ -1,0 +1,10 @@
+2025-06-05 22:34:52,187 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for calvary.local
+2025-06-05 22:34:52,302 ERROR scheduler Skipped queueing payments.payment_gateways.doctype.razorpay_settings.razorpay_settings.capture_payment because it was found in queue for calvary.local
+2025-06-05 22:34:52,425 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for calvary.local
+2025-07-21 09:32:01,308 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for calvary.local
+2025-07-21 09:32:01,439 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for calvary.local
+2025-07-21 09:32:01,554 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for calvary.local
+2025-07-21 09:32:01,597 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for calvary.local
+2025-07-21 09:32:01,755 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for calvary.local
+2025-07-21 09:32:01,772 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for calvary.local
+2025-07-21 09:32:01,782 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for calvary.local

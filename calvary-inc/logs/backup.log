@@ -1,0 +1,1074 @@
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250529_173002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-05-29 17:30:03.355873
+Config  : ./calvary.local/private/backups/20250529_173002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250529_173002-calvary_local-database.sql.gz         225.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250530_113003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-05-30 11:30:04.845726
+Config  : ./calvary.local/private/backups/20250530_113003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250530_113003-calvary_local-database.sql.gz         225.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250530_173002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-05-30 17:30:03.347685
+Config  : ./calvary.local/private/backups/20250530_173002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250530_173002-calvary_local-database.sql.gz         225.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250530_233002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-05-30 23:30:04.786760
+Config  : ./calvary.local/private/backups/20250530_233002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250530_233002-calvary_local-database.sql.gz         225.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250601_053003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-01 05:30:04.469129
+Config  : ./calvary.local/private/backups/20250601_053003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250601_053003-calvary_local-database.sql.gz         225.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250601_113002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-01 11:30:02.891048
+Config  : ./calvary.local/private/backups/20250601_113002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250601_113002-calvary_local-database.sql.gz         225.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250602_173004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-02 17:30:06.652505
+Config  : ./calvary.local/private/backups/20250602_173004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250602_173004-calvary_local-database.sql.gz         225.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250603_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-03 12:00:09.769606
+Config  : ./calvary.local/private/backups/20250603_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250603_120003-calvary_local-database.sql.gz         809.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250604_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-04 12:00:05.040325
+Config  : ./calvary.local/private/backups/20250604_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250604_120003-calvary_local-database.sql.gz         820.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250604_180002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-04 18:00:05.103139
+Config  : ./calvary.local/private/backups/20250604_180002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250604_180002-calvary_local-database.sql.gz         820.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250605_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-05 12:00:04.509871
+Config  : ./calvary.local/private/backups/20250605_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250605_120002-calvary_local-database.sql.gz         820.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250605_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-05 18:00:08.072831
+Config  : ./calvary.local/private/backups/20250605_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250605_180003-calvary_local-database.sql.gz         820.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250606_000005-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-06 00:00:12.983845
+Config  : ./calvary.local/private/backups/20250606_000005-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250606_000005-calvary_local-database.sql.gz         826.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250606_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-06 12:00:05.860102
+Config  : ./calvary.local/private/backups/20250606_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250606_120003-calvary_local-database.sql.gz         839.5KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250606_180002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-06 18:00:04.604830
+Config  : ./calvary.local/private/backups/20250606_180002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250606_180002-calvary_local-database.sql.gz         842.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250607_060003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-07 06:00:06.331936
+Config  : ./calvary.local/private/backups/20250607_060003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250607_060003-calvary_local-database.sql.gz         847.0KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250608_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-08 00:00:08.764412
+Config  : ./calvary.local/private/backups/20250608_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250608_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250609_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-09 12:00:05.604939
+Config  : ./calvary.local/private/backups/20250609_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250609_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250610_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-10 12:00:04.549320
+Config  : ./calvary.local/private/backups/20250610_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250610_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250611_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-11 00:00:05.377926
+Config  : ./calvary.local/private/backups/20250611_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250611_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250611_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-11 06:00:03.242392
+Config  : ./calvary.local/private/backups/20250611_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250611_060002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250611_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-11 12:00:04.875405
+Config  : ./calvary.local/private/backups/20250611_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250611_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250612_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-12 12:00:07.481875
+Config  : ./calvary.local/private/backups/20250612_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250612_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250612_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-12 18:00:08.803344
+Config  : ./calvary.local/private/backups/20250612_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250612_180003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250613_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-13 12:00:04.106701
+Config  : ./calvary.local/private/backups/20250613_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250613_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250613_180004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-13 18:00:08.717954
+Config  : ./calvary.local/private/backups/20250613_180004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250613_180004-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250614_180005-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-14 18:00:11.046559
+Config  : ./calvary.local/private/backups/20250614_180005-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250614_180005-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250616_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-16 12:00:07.820065
+Config  : ./calvary.local/private/backups/20250616_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250616_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250616_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-16 18:00:06.058158
+Config  : ./calvary.local/private/backups/20250616_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250616_180003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250617_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-17 12:00:06.273768
+Config  : ./calvary.local/private/backups/20250617_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250617_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250617_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-17 18:00:10.134756
+Config  : ./calvary.local/private/backups/20250617_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250617_180003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250618_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-18 12:00:05.139027
+Config  : ./calvary.local/private/backups/20250618_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250618_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250618_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-18 18:00:05.963873
+Config  : ./calvary.local/private/backups/20250618_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250618_180003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250619_120026-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-19 12:00:32.229204
+Config  : ./calvary.local/private/backups/20250619_120026-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250619_120026-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250619_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-19 18:00:08.851159
+Config  : ./calvary.local/private/backups/20250619_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250619_180003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250620_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-20 12:00:07.358739
+Config  : ./calvary.local/private/backups/20250620_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250620_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250622_000002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-22 00:00:06.281986
+Config  : ./calvary.local/private/backups/20250622_000002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250622_000002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250622_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-22 12:00:10.037946
+Config  : ./calvary.local/private/backups/20250622_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250622_120004-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250623_000005-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-23 00:00:12.400317
+Config  : ./calvary.local/private/backups/20250623_000005-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250623_000005-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250623_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-23 12:00:09.542581
+Config  : ./calvary.local/private/backups/20250623_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250623_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250623_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-23 18:00:06.511030
+Config  : ./calvary.local/private/backups/20250623_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250623_180003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250624_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-24 00:00:08.673108
+Config  : ./calvary.local/private/backups/20250624_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250624_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250624_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-24 12:00:03.951846
+Config  : ./calvary.local/private/backups/20250624_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250624_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250625_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-25 12:00:04.244377
+Config  : ./calvary.local/private/backups/20250625_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250625_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250626_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-26 12:00:05.527148
+Config  : ./calvary.local/private/backups/20250626_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250626_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250627_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-27 12:00:10.443018
+Config  : ./calvary.local/private/backups/20250627_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250627_120004-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250627_180001-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-27 18:00:03.180730
+Config  : ./calvary.local/private/backups/20250627_180001-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250627_180001-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250629_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-29 12:00:04.264706
+Config  : ./calvary.local/private/backups/20250629_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250629_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250630_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-06-30 12:00:04.849838
+Config  : ./calvary.local/private/backups/20250630_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250630_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250701_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-01 00:00:06.521169
+Config  : ./calvary.local/private/backups/20250701_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250701_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250701_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-01 12:00:05.510097
+Config  : ./calvary.local/private/backups/20250701_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250701_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250702_060004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-02 06:00:07.658904
+Config  : ./calvary.local/private/backups/20250702_060004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250702_060004-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250702_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-02 12:00:04.883344
+Config  : ./calvary.local/private/backups/20250702_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250702_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250703_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-03 06:00:04.992916
+Config  : ./calvary.local/private/backups/20250703_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250703_060002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250703_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-03 12:00:07.791545
+Config  : ./calvary.local/private/backups/20250703_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250703_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250704_000002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-04 00:00:04.557622
+Config  : ./calvary.local/private/backups/20250704_000002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250704_000002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250704_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-04 06:00:03.717635
+Config  : ./calvary.local/private/backups/20250704_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250704_060002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250704_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-04 12:00:07.128754
+Config  : ./calvary.local/private/backups/20250704_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250704_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250706_000002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-06 00:00:05.018662
+Config  : ./calvary.local/private/backups/20250706_000002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250706_000002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250706_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-06 06:00:04.160285
+Config  : ./calvary.local/private/backups/20250706_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250706_060002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250707_000004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-07 00:00:10.291621
+Config  : ./calvary.local/private/backups/20250707_000004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250707_000004-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250707_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-07 12:00:06.020803
+Config  : ./calvary.local/private/backups/20250707_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250707_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250708_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-08 06:00:05.003795
+Config  : ./calvary.local/private/backups/20250708_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250708_060002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250708_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-08 12:00:04.538441
+Config  : ./calvary.local/private/backups/20250708_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250708_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250709_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-09 12:00:09.891876
+Config  : ./calvary.local/private/backups/20250709_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250709_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250710_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-10 12:00:09.185416
+Config  : ./calvary.local/private/backups/20250710_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250710_120004-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250711_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-11 12:00:05.189559
+Config  : ./calvary.local/private/backups/20250711_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250711_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250712_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-12 00:00:07.379270
+Config  : ./calvary.local/private/backups/20250712_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250712_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250712_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-12 12:00:09.260528
+Config  : ./calvary.local/private/backups/20250712_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250712_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250712_180004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-12 18:00:11.936394
+Config  : ./calvary.local/private/backups/20250712_180004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250712_180004-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250713_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-13 00:00:08.701762
+Config  : ./calvary.local/private/backups/20250713_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250713_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250713_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-13 12:00:08.960016
+Config  : ./calvary.local/private/backups/20250713_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250713_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250713_180002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-13 18:00:04.446169
+Config  : ./calvary.local/private/backups/20250713_180002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250713_180002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250714_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-14 12:00:07.271635
+Config  : ./calvary.local/private/backups/20250714_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250714_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250715_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-15 12:00:09.274055
+Config  : ./calvary.local/private/backups/20250715_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250715_120003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250716_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-16 00:00:07.926739
+Config  : ./calvary.local/private/backups/20250716_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250716_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250716_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-16 12:00:04.763000
+Config  : ./calvary.local/private/backups/20250716_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250716_120002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250717_180002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-17 18:00:04.617572
+Config  : ./calvary.local/private/backups/20250717_180002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250717_180002-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250718_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-18 00:00:07.858799
+Config  : ./calvary.local/private/backups/20250718_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250718_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250718_120005-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-18 12:00:12.551153
+Config  : ./calvary.local/private/backups/20250718_120005-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250718_120005-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250720_000006-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-20 00:00:15.951678
+Config  : ./calvary.local/private/backups/20250720_000006-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250720_000006-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250721_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-21 00:00:07.543123
+Config  : ./calvary.local/private/backups/20250721_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250721_000003-calvary_local-database.sql.gz         858.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250721_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-21 12:00:06.338890
+Config  : ./calvary.local/private/backups/20250721_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250721_120003-calvary_local-database.sql.gz         834.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250722_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-22 12:00:05.082561
+Config  : ./calvary.local/private/backups/20250722_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250722_120003-calvary_local-database.sql.gz         836.5KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250722_180002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-22 18:00:06.253119
+Config  : ./calvary.local/private/backups/20250722_180002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250722_180002-calvary_local-database.sql.gz         836.5KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250723_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-23 12:00:07.502812
+Config  : ./calvary.local/private/backups/20250723_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250723_120003-calvary_local-database.sql.gz         843.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250724_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-24 12:00:09.350175
+Config  : ./calvary.local/private/backups/20250724_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250724_120003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250725_000004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-25 00:00:10.323690
+Config  : ./calvary.local/private/backups/20250725_000004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250725_000004-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250726_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-26 12:00:06.731201
+Config  : ./calvary.local/private/backups/20250726_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250726_120002-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250727_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-27 00:00:06.949287
+Config  : ./calvary.local/private/backups/20250727_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250727_000003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250729_000002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-29 00:00:07.062717
+Config  : ./calvary.local/private/backups/20250729_000002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250729_000002-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250729_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-29 12:00:06.765407
+Config  : ./calvary.local/private/backups/20250729_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250729_120002-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250730_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-30 00:00:06.374667
+Config  : ./calvary.local/private/backups/20250730_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250730_000003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250730_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-30 12:00:08.195359
+Config  : ./calvary.local/private/backups/20250730_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250730_120004-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250731_060005-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-31 06:00:16.245676
+Config  : ./calvary.local/private/backups/20250731_060005-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250731_060005-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250731_120005-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-07-31 12:00:14.198771
+Config  : ./calvary.local/private/backups/20250731_120005-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250731_120005-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250801_060006-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-01 06:00:18.054152
+Config  : ./calvary.local/private/backups/20250801_060006-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250801_060006-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250801_120006-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-01 12:00:17.285681
+Config  : ./calvary.local/private/backups/20250801_120006-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250801_120006-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250802_180007-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-02 18:00:21.094638
+Config  : ./calvary.local/private/backups/20250802_180007-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250802_180007-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250803_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-03 18:00:07.119459
+Config  : ./calvary.local/private/backups/20250803_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250803_180003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250804_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-04 00:00:08.786143
+Config  : ./calvary.local/private/backups/20250804_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250804_000003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250804_120011-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-04 12:00:45.253049
+Config  : ./calvary.local/private/backups/20250804_120011-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250804_120011-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250804_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-04 18:00:07.416745
+Config  : ./calvary.local/private/backups/20250804_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250804_180003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250805_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-05 12:00:08.473715
+Config  : ./calvary.local/private/backups/20250805_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250805_120003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250806_060003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-06 06:00:08.223187
+Config  : ./calvary.local/private/backups/20250806_060003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250806_060003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250806_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-06 12:00:09.820529
+Config  : ./calvary.local/private/backups/20250806_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250806_120004-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250807_060003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-07 06:00:06.355325
+Config  : ./calvary.local/private/backups/20250807_060003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250807_060003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250807_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-07 12:00:08.199837
+Config  : ./calvary.local/private/backups/20250807_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250807_120003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250808_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-08 00:00:06.447598
+Config  : ./calvary.local/private/backups/20250808_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250808_000003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250808_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-08 12:00:09.482785
+Config  : ./calvary.local/private/backups/20250808_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250808_120003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250808_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-08 18:00:07.860303
+Config  : ./calvary.local/private/backups/20250808_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250808_180003-calvary_local-database.sql.gz         844.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250809_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-09 12:00:07.011382
+Config  : ./calvary.local/private/backups/20250809_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250809_120003-calvary_local-database.sql.gz         833.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250810_060358-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-10 06:09:33.983552
+Config  : ./calvary.local/private/backups/20250810_060358-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250810_060358-calvary_local-database.sql.gz         833.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250810_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-10 12:00:12.459527
+Config  : ./calvary.local/private/backups/20250810_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250810_120004-calvary_local-database.sql.gz         833.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250811_060003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-11 06:00:08.733899
+Config  : ./calvary.local/private/backups/20250811_060003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250811_060003-calvary_local-database.sql.gz         833.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250811_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-11 12:00:08.490098
+Config  : ./calvary.local/private/backups/20250811_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250811_120004-calvary_local-database.sql.gz         833.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250812_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-12 06:00:04.712657
+Config  : ./calvary.local/private/backups/20250812_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250812_060002-calvary_local-database.sql.gz         833.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250812_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-12 12:00:06.699457
+Config  : ./calvary.local/private/backups/20250812_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250812_120003-calvary_local-database.sql.gz         833.9KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250813_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-13 12:00:07.015402
+Config  : ./calvary.local/private/backups/20250813_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250813_120003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250814_060003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-14 06:00:06.958591
+Config  : ./calvary.local/private/backups/20250814_060003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250814_060003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250814_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-14 12:00:09.427831
+Config  : ./calvary.local/private/backups/20250814_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250814_120004-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250814_180004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-14 18:00:07.572093
+Config  : ./calvary.local/private/backups/20250814_180004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250814_180004-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250816_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-16 00:00:07.907149
+Config  : ./calvary.local/private/backups/20250816_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250816_000003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250816_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-16 06:00:05.796058
+Config  : ./calvary.local/private/backups/20250816_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250816_060002-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250816_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-16 12:00:07.579739
+Config  : ./calvary.local/private/backups/20250816_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250816_120003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250816_180013-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-16 18:00:19.160606
+Config  : ./calvary.local/private/backups/20250816_180013-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250816_180013-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250817_000002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-17 00:00:07.241071
+Config  : ./calvary.local/private/backups/20250817_000002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250817_000002-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250817_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-17 18:00:07.058289
+Config  : ./calvary.local/private/backups/20250817_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250817_180003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250818_060003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-18 06:00:06.767232
+Config  : ./calvary.local/private/backups/20250818_060003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250818_060003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250818_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-18 12:00:08.480079
+Config  : ./calvary.local/private/backups/20250818_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250818_120003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250819_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-19 12:00:13.804644
+Config  : ./calvary.local/private/backups/20250819_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250819_120003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250820_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-20 06:00:07.523955
+Config  : ./calvary.local/private/backups/20250820_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250820_060002-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250820_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-20 12:00:06.488437
+Config  : ./calvary.local/private/backups/20250820_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250820_120003-calvary_local-database.sql.gz         840.1KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250821_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-21 12:00:07.092143
+Config  : ./calvary.local/private/backups/20250821_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250821_120003-calvary_local-database.sql.gz         835.8KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250822_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-22 00:00:07.207373
+Config  : ./calvary.local/private/backups/20250822_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250822_000003-calvary_local-database.sql.gz         835.8KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250822_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-22 06:00:06.275433
+Config  : ./calvary.local/private/backups/20250822_060002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250822_060002-calvary_local-database.sql.gz         835.8KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250822_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-22 12:00:08.950319
+Config  : ./calvary.local/private/backups/20250822_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250822_120003-calvary_local-database.sql.gz         835.8KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250824_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-24 12:00:09.179075
+Config  : ./calvary.local/private/backups/20250824_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250824_120003-calvary_local-database.sql.gz         841.3KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250824_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-24 18:00:05.528453
+Config  : ./calvary.local/private/backups/20250824_180003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250824_180003-calvary_local-database.sql.gz         843.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250825_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-25 00:00:07.134084
+Config  : ./calvary.local/private/backups/20250825_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250825_000003-calvary_local-database.sql.gz         843.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250826_000004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-26 00:00:11.435933
+Config  : ./calvary.local/private/backups/20250826_000004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250826_000004-calvary_local-database.sql.gz         843.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250826_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-26 12:00:09.385394
+Config  : ./calvary.local/private/backups/20250826_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250826_120003-calvary_local-database.sql.gz         843.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250827_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-27 12:00:08.906348
+Config  : ./calvary.local/private/backups/20250827_120004-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250827_120004-calvary_local-database.sql.gz         843.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250828_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-28 12:00:08.799969
+Config  : ./calvary.local/private/backups/20250828_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250828_120003-calvary_local-database.sql.gz         843.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250829_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-29 12:00:06.726317
+Config  : ./calvary.local/private/backups/20250829_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250829_120002-calvary_local-database.sql.gz         845.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250830_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-30 12:00:08.189514
+Config  : ./calvary.local/private/backups/20250830_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250830_120003-calvary_local-database.sql.gz         849.2KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250831_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-08-31 12:00:07.462635
+Config  : ./calvary.local/private/backups/20250831_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250831_120003-calvary_local-database.sql.gz         849.2KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250901_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-01 12:00:08.616024
+Config  : ./calvary.local/private/backups/20250901_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250901_120003-calvary_local-database.sql.gz         849.2KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250902_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-02 00:00:06.038156
+Config  : ./calvary.local/private/backups/20250902_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250902_000003-calvary_local-database.sql.gz         849.2KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250902_060003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-02 06:00:06.842389
+Config  : ./calvary.local/private/backups/20250902_060003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250902_060003-calvary_local-database.sql.gz         849.2KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250902_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-02 12:00:08.351418
+Config  : ./calvary.local/private/backups/20250902_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250902_120003-calvary_local-database.sql.gz         844.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250903_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-03 12:00:08.152652
+Config  : ./calvary.local/private/backups/20250903_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250903_120003-calvary_local-database.sql.gz         857.2KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250904_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-04 12:00:08.176060
+Config  : ./calvary.local/private/backups/20250904_120003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250904_120003-calvary_local-database.sql.gz         871.5KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250905_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-05 12:00:06.859426
+Config  : ./calvary.local/private/backups/20250905_120002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250905_120002-calvary_local-database.sql.gz         873.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250906_180002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-06 18:00:05.824492
+Config  : ./calvary.local/private/backups/20250906_180002-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250906_180002-calvary_local-database.sql.gz         876.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250907_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-07 00:00:08.194368
+Config  : ./calvary.local/private/backups/20250907_000003-calvary_local-site_config_backup.json 94.0B
+Database: ./calvary.local/private/backups/20250907_000003-calvary_local-database.sql.gz         876.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250908_000002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-08 00:00:05.717682
+Config  : ./calvary.local/private/backups/20250908_000002-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250908_000002-calvary_local-database.sql.gz         883.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250908_060003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-08 06:00:07.254620
+Config  : ./calvary.local/private/backups/20250908_060003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250908_060003-calvary_local-database.sql.gz         883.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250908_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-08 12:00:07.932641
+Config  : ./calvary.local/private/backups/20250908_120003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250908_120003-calvary_local-database.sql.gz         883.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250909_000002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-09 00:00:06.850227
+Config  : ./calvary.local/private/backups/20250909_000002-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250909_000002-calvary_local-database.sql.gz         883.4KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250910_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-10 12:00:05.792839
+Config  : ./calvary.local/private/backups/20250910_120002-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250910_120002-calvary_local-database.sql.gz         898.8KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250911_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-11 12:00:08.071924
+Config  : ./calvary.local/private/backups/20250911_120003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250911_120003-calvary_local-database.sql.gz         898.8KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250912_000004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-12 00:00:09.178256
+Config  : ./calvary.local/private/backups/20250912_000004-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250912_000004-calvary_local-database.sql.gz         903.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250912_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-12 12:00:09.685272
+Config  : ./calvary.local/private/backups/20250912_120003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250912_120003-calvary_local-database.sql.gz         903.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250913_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-13 00:00:06.042273
+Config  : ./calvary.local/private/backups/20250913_000003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250913_000003-calvary_local-database.sql.gz         903.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250913_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-13 12:00:07.797446
+Config  : ./calvary.local/private/backups/20250913_120003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250913_120003-calvary_local-database.sql.gz         903.6KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250914_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-14 00:00:07.859861
+Config  : ./calvary.local/private/backups/20250914_000003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250914_000003-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250914_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-14 06:00:05.275619
+Config  : ./calvary.local/private/backups/20250914_060002-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250914_060002-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250914_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-14 18:00:07.185517
+Config  : ./calvary.local/private/backups/20250914_180003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250914_180003-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250915_060002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-15 06:00:05.104249
+Config  : ./calvary.local/private/backups/20250915_060002-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250915_060002-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250915_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-15 12:00:07.725854
+Config  : ./calvary.local/private/backups/20250915_120003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250915_120003-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250916_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-16 12:00:12.424605
+Config  : ./calvary.local/private/backups/20250916_120004-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250916_120004-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250917_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-17 12:00:06.970440
+Config  : ./calvary.local/private/backups/20250917_120003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250917_120003-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250918_000003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-18 00:00:07.158528
+Config  : ./calvary.local/private/backups/20250918_000003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250918_000003-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250918_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-18 12:00:05.894767
+Config  : ./calvary.local/private/backups/20250918_120002-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250918_120002-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250919_120004-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-19 12:00:12.346853
+Config  : ./calvary.local/private/backups/20250919_120004-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250919_120004-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250920_120003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-20 12:00:06.157546
+Config  : ./calvary.local/private/backups/20250920_120003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250920_120003-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250920_180003-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-20 18:00:06.059668
+Config  : ./calvary.local/private/backups/20250920_180003-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250920_180003-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6bd6d8dddf76fb8d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6bd6d8dddf76fb8d | /usr/bin/gzip >> ./calvary.local/private/backups/20250922_120002-calvary_local-database.sql.gz
+
+Backup Summary for calvary.local at 2025-09-22 12:00:05.700915
+Config  : ./calvary.local/private/backups/20250922_120002-calvary_local-site_config_backup.json 116.0B
+Database: ./calvary.local/private/backups/20250922_120002-calvary_local-database.sql.gz         903.7KiB
+Backup for Site calvary.local has been successfully completed

@@ -1,0 +1,1646 @@
+import React, { useState, useEffect, createContext, useContext } from 'react';
+import { initializeApp } from 'firebase/app';
+import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'firebase/auth';
+import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, where, getDocs } from 'firebase/firestore';
+
+// --- Firebase Context for easy access ---
+const FirebaseContext = createContext(null);
+
+// --- Main App Component ---
+function App() {
+  const [currentPage, setCurrentPage] = useState('dashboard');
+  const [firebaseApp, setFirebaseApp] = useState(null);
+  const [db, setDb] = useState(null);
+  const [auth, setAuth] = useState(null);
+  const [userId, setUserId] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [showNotification, setShowNotification] = useState(false);
+  const [notificationMessage, setNotificationMessage] = useState('');
+
+  // Notification handler
+  const showAppNotification = (message) => {
+    setNotificationMessage(message);
+    setShowNotification(true);
+    setTimeout(() => {
+      setShowNotification(false);
+      setNotificationMessage('');
+    }, 3000); // Hide after 3 seconds
+  };
+
+  // Firebase Initialization and Authentication
+  useEffect(() => {
+    try {
+      // Global variables are provided by the Canvas environment
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+      const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+      const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+      if (!firebaseApp) {
+        const app = initializeApp(firebaseConfig);
+        const firestore = getFirestore(app);
+        const firebaseAuth = getAuth(app);
+
+        setFirebaseApp(app);
+        setDb(firestore);
+        setAuth(firebaseAuth);
+
+        // Sign in or listen for auth state changes
+        onAuthStateChanged(firebaseAuth, async (user) => {
+          if (user) {
+            setUserId(user.uid);
+            showAppNotification(`Signed in as: ${user.uid}`);
+          } else {
+            // If no user, try to sign in with custom token or anonymously
+            try {
+              if (initialAuthToken) {
+                await signInWithCustomToken(firebaseAuth, initialAuthToken);
+              } else {
+                await signInAnonymously(firebaseAuth);
+              }
+            } catch (error) {
+              console.error("Firebase authentication error:", error);
+              showAppNotification(`Authentication failed: ${error.message}`);
+            }
+          }
+          setAuthLoading(false);
+        });
+      }
+    } catch (error) {
+      console.error("Error initializing Firebase:", error);
+      showAppNotification(`Firebase init error: ${error.message}`);
+      setAuthLoading(false);
+    }
+  }, [firebaseApp]); // Only run once on mount
+
+  if (authLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gray-100">
+        <div className="text-lg font-semibold text-gray-700">Loading Church System...</div>
+      </div>
+    );
+  }
+
+  // Provide Firebase instances and userId to children via context
+  const firebaseContextValue = { db, auth, userId, showAppNotification };
+
+  return (
+    <FirebaseContext.Provider value={firebaseContextValue}>
+      <div className="min-h-screen flex flex-col lg:flex-row bg-gray-100 font-inter">
+        {/* Notification Banner */}
+        {showNotification && (
+          <div className="absolute top-0 left-0 right-0 bg-blue-500 text-white p-3 text-center z-50 rounded-b-lg shadow-md">
+            {notificationMessage}
+          </div>
+        )}
+
+        {/* Sidebar Navigation */}
+        <aside className="w-full lg:w-64 bg-gradient-to-br from-blue-700 to-blue-900 text-white p-6 shadow-lg lg:min-h-screen flex flex-col rounded-br-lg rounded-bl-lg lg:rounded-bl-none lg:rounded-tr-lg">
+          <h1 className="text-3xl font-bold mb-8 text-center">ChurchLink</h1>
+          <nav className="flex-grow">
+            <ul>
+              <NavItem page="dashboard" currentPage={currentPage} setCurrentPage={setCurrentPage} icon="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2 2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" label="Dashboard" />
+              <NavItem page="people" currentPage={currentPage} setCurrentPage={setCurrentPage} icon="M17 20h2a2 2 0 002-2V8a2 2 0 00-2-2h-2M11 4H5a2 2 0 00-2 2v12a2 2 0 002 2h6M13 15l-3-3 3-3M18 15l3-3-3-3" label="People" />
+              <NavItem page="events" currentPage={currentPage} setCurrentPage={setCurrentPage} icon="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" label="Events" />
+              <NavItem page="groups" currentPage={currentPage} setCurrentPage={setCurrentPage} icon="M17 20h2a2 2 0 002-2V8a2 2 0 00-2-2h-2M11 4H5a2 2 0 00-2 2v12a2 2 0 002 2h6M13 15l-3-3 3-3M18 15l3-3-3-3" label="Groups" />
+              <NavItem page="giving" currentPage={currentPage} setCurrentPage={setCurrentPage} icon="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2l2 2 2-2h2a2 2 0 002-2V9z" label="Giving" />
+              <NavItem page="communication" currentPage={currentPage} setCurrentPage={setCurrentPage} icon="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" label="Communication" />
+              <NavItem page="checkin" currentPage={currentPage} setCurrentPage={setCurrentPage} icon="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.001 12.001 0 002.928 12c0 3.064 1.139 5.976 3.141 8.293M15 12a3 3 0 11-6 0 3 3 0 016 0z" label="Child Check-in" />
+            </ul>
+          </nav>
+          {userId && (
+            <div className="mt-8 p-4 bg-blue-800 rounded-lg text-sm break-all">
+              <p className="font-semibold mb-1">Your User ID:</p>
+              <p>{userId}</p>
+            </div>
+          )}
+        </aside>
+
+        {/* Main Content Area */}
+        <main className="flex-grow p-6 lg:p-8 bg-gray-50 overflow-auto rounded-tr-lg lg:rounded-tr-none rounded-br-lg">
+          {/* Render current page component based on state */}
+          {currentPage === 'dashboard' && <Dashboard />}
+          {currentPage === 'people' && <PeopleManagement />}
+          {currentPage === 'events' && <EventManagement />}
+          {currentPage === 'groups' && <GroupManagement />}
+          {currentPage === 'giving' && <GivingManagement />}
+          {currentPage === 'communication' && <CommunicationTools />}
+          {currentPage === 'checkin' && <ChildCheckIn />}
+        </main>
+      </div>
+    </FirebaseContext.Provider>
+  );
+}
+
+// --- Navigation Item Component ---
+const NavItem = ({ page, currentPage, setCurrentPage, icon, label }) => (
+  <li className="mb-2">
+    <button
+      onClick={() => setCurrentPage(page)}
+      className={`w-full text-left px-4 py-3 rounded-lg flex items-center transition-all duration-200
+        ${currentPage === page ? 'bg-blue-600 shadow-md' : 'hover:bg-blue-600/70'}`}
+    >
+      <svg className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={icon} />
+      </svg>
+      <span className="font-medium">{label}</span>
+    </button>
+  </li>
+);
+
+// --- Dashboard Component ---
+const Dashboard = () => {
+  const { db, userId, showAppNotification } = useContext(FirebaseContext);
+  const [totalMembers, setTotalMembers] = useState(0);
+  const [upcomingEvents, setUpcomingEvents] = useState([]);
+  const [totalDonations, setTotalDonations] = useState(0);
+
+  useEffect(() => {
+    if (!db || !userId) return;
+
+    // Fetch total members
+    const membersCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/members`);
+    const unsubscribeMembers = onSnapshot(membersCollectionRef, (snapshot) => {
+      setTotalMembers(snapshot.size);
+    }, (error) => {
+      console.error("Error fetching members:", error);
+      showAppNotification(`Error loading members: ${error.message}`);
+    });
+
+    // Fetch upcoming events (simple filter for next 30 days)
+    const eventsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/events`);
+    const qEvents = query(eventsCollectionRef); // No orderBy to avoid index issues. Filter and sort in memory.
+    const unsubscribeEvents = onSnapshot(qEvents, (snapshot) => {
+      const eventsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      const now = new Date();
+      const thirtyDaysLater = new Date();
+      thirtyDaysLater.setDate(now.getDate() + 30);
+
+      const filteredEvents = eventsData
+        .filter(event => new Date(event.date) >= now && new Date(event.date) <= thirtyDaysLater)
+        .sort((a, b) => new Date(a.date) - new Date(b.date)); // Sort by date
+      setUpcomingEvents(filteredEvents.slice(0, 3)); // Show top 3 upcoming
+    }, (error) => {
+      console.error("Error fetching events:", error);
+      showAppNotification(`Error loading events: ${error.message}`);
+    });
+
+    // Fetch total donations
+    const donationsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/donations`);
+    const unsubscribeDonations = onSnapshot(donationsCollectionRef, (snapshot) => {
+      const total = snapshot.docs.reduce((sum, doc) => sum + (parseFloat(doc.data().amount) || 0), 0);
+      setTotalDonations(total);
+    }, (error) => {
+      console.error("Error fetching donations:", error);
+      showAppNotification(`Error loading donations: ${error.message}`);
+    });
+
+    return () => {
+      unsubscribeMembers();
+      unsubscribeEvents();
+      unsubscribeDonations();
+    };
+  }, [db, userId, showAppNotification]);
+
+  return (
+    <div className="p-6 bg-white rounded-lg shadow-xl">
+      <h2 className="text-3xl font-bold text-gray-800 mb-6">Dashboard Overview</h2>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <StatCard title="Total Members" value={totalMembers} icon="M17 20h2a2 2 0 002-2V8a2 2 0 00-2-2h-2M11 4H5a2 2 0 00-2 2v12a2 2 0 002 2h6M13 15l-3-3 3-3M18 15l3-3-3-3" />
+        <StatCard title="Total Donations (AED)" value={totalDonations.toFixed(2)} icon="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2l2 2 2-2h2a2 2 0 002-2V9z" />
+        <StatCard title="Upcoming Events" value={upcomingEvents.length} icon="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      </div>
+
+      <div className="bg-blue-50 p-6 rounded-lg shadow-inner">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">Upcoming Events</h3>
+        {upcomingEvents.length > 0 ? (
+          <ul className="space-y-3">
+            {upcomingEvents.map(event => (
+              <li key={event.id} className="bg-white p-4 rounded-lg shadow-sm border border-blue-200">
+                <p className="font-semibold text-blue-700">{event.name}</p>
+                <p className="text-gray-600 text-sm">{new Date(event.date).toLocaleDateString()} at {event.time}</p>
+                <p className="text-gray-500 text-sm truncate">{event.description}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-gray-600">No upcoming events in the next 30 days.</p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// --- Reusable Stat Card Component ---
+const StatCard = ({ title, value, icon }) => (
+  <div className="bg-blue-100 p-6 rounded-lg shadow-md flex items-center space-x-4">
+    <div className="flex-shrink-0 bg-blue-600 p-3 rounded-full text-white">
+      <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={icon} />
+      </svg>
+    </div>
+    <div>
+      <p className="text-lg font-medium text-gray-600">{title}</p>
+      <p className="text-3xl font-bold text-blue-800">{value}</p>
+    </div>
+  </div>
+);
+
+// --- People Management Component ---
+const PeopleManagement = () => {
+  const { db, userId, showAppNotification } = useContext(FirebaseContext);
+  const [members, setMembers] = useState([]);
+  const [newMember, setNewMember] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    address: '',
+    spiritualGifts: '', // Custom field example
+    childAllergies: '', // Custom field example
+    status: 'Active' // Default status
+  });
+  const [editingMemberId, setEditingMemberId] = useState(null);
+  const [filterText, setFilterText] = useState('');
+
+  // Fetch members from Firestore
+  useEffect(() => {
+    if (!db || !userId) return;
+
+    const membersCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/members`);
+    const unsubscribe = onSnapshot(membersCollectionRef, (snapshot) => {
+      const membersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setMembers(membersData);
+    }, (error) => {
+      console.error("Error fetching members:", error);
+      showAppNotification(`Error loading members: ${error.message}`);
+    });
+
+    return () => unsubscribe();
+  }, [db, userId, showAppNotification]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setNewMember(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!db || !userId) {
+      showAppNotification("Database not ready. Please try again.");
+      return;
+    }
+
+    try {
+      if (editingMemberId) {
+        // Update existing member
+        const memberDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/members`, editingMemberId);
+        await updateDoc(memberDocRef, newMember);
+        showAppNotification("Member updated successfully!");
+        setEditingMemberId(null);
+      } else {
+        // Add new member
+        const membersCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/members`);
+        await addDoc(membersCollectionRef, {
+          ...newMember,
+          createdAt: new Date().toISOString()
+        });
+        showAppNotification("Member added successfully!");
+      }
+      // Reset form
+      setNewMember({
+        name: '',
+        email: '',
+        phone: '',
+        address: '',
+        spiritualGifts: '',
+        childAllergies: '',
+        status: 'Active'
+      });
+    } catch (error) {
+      console.error("Error adding/updating member:", error);
+      showAppNotification(`Error: ${error.message}`);
+    }
+  };
+
+  const handleEdit = (member) => {
+    setNewMember(member);
+    setEditingMemberId(member.id);
+  };
+
+  const handleDelete = async (memberId) => {
+    if (!db || !userId) return;
+    if (window.confirm("Are you sure you want to delete this member?")) { // Using window.confirm for simplicity in this example
+      try {
+        const memberDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/members`, memberId);
+        await deleteDoc(memberDocRef);
+        showAppNotification("Member deleted successfully!");
+      } catch (error) {
+        console.error("Error deleting member:", error);
+        showAppNotification(`Error: ${error.message}`);
+      }
+    }
+  };
+
+  const filteredMembers = members.filter(member =>
+    member.name.toLowerCase().includes(filterText.toLowerCase()) ||
+    member.email.toLowerCase().includes(filterText.toLowerCase()) ||
+    member.phone.toLowerCase().includes(filterText.toLowerCase())
+  );
+
+  return (
+    <div className="p-6 bg-white rounded-lg shadow-xl">
+      <h2 className="text-3xl font-bold text-gray-800 mb-6">People Management</h2>
+
+      {/* Add/Edit Member Form */}
+      <div className="bg-blue-50 p-6 rounded-lg shadow-inner mb-8">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">{editingMemberId ? 'Edit Member' : 'Add New Member'}</h3>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            value={newMember.name}
+            onChange={handleInputChange}
+            required
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={newMember.email}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Phone Number"
+            value={newMember.phone}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="text"
+            name="address"
+            placeholder="Address"
+            value={newMember.address}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="text"
+            name="spiritualGifts"
+            placeholder="Spiritual Gifts (e.g., Teaching, Helps)"
+            value={newMember.spiritualGifts}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="text"
+            name="childAllergies"
+            placeholder="Child Allergies (if applicable)"
+            value={newMember.childAllergies}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <select
+            name="status"
+            value={newMember.status}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          >
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Visitor">Visitor</option>
+          </select>
+          <div className="col-span-1 md:col-span-2 flex justify-end space-x-3">
+            <button
+              type="submit"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200"
+            >
+              {editingMemberId ? 'Update Member' : 'Add Member'}
+            </button>
+            {editingMemberId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingMemberId(null);
+                  setNewMember({
+                    name: '', email: '', phone: '', address: '', spiritualGifts: '', childAllergies: '', status: 'Active'
+                  });
+                }}
+                className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200"
+              >
+                Cancel Edit
+              </button>
+            )}
+          </div>
+        </form>
+      </div>
+
+      {/* Member List */}
+      <h3 className="text-2xl font-semibold text-gray-800 mb-4">Church Members</h3>
+      <input
+        type="text"
+        placeholder="Search members..."
+        value={filterText}
+        onChange={(e) => setFilterText(e.target.value)}
+        className="p-3 border border-gray-300 rounded-lg w-full mb-4 focus:ring-blue-500 focus:border-blue-500"
+      />
+      {filteredMembers.length > 0 ? (
+        <div className="overflow-x-auto">
+          <table className="min-w-full bg-white rounded-lg shadow-md">
+            <thead className="bg-blue-50">
+              <tr>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Name</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Email</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Phone</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Status</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredMembers.map(member => (
+                <tr key={member.id} className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+                  <td className="py-3 px-4 text-gray-800">{member.name}</td>
+                  <td className="py-3 px-4 text-gray-600">{member.email}</td>
+                  <td className="py-3 px-4 text-gray-600">{member.phone}</td>
+                  <td className="py-3 px-4">
+                    <span className={`px-2 py-1 rounded-full text-xs font-semibold
+                      ${member.status === 'Active' ? 'bg-green-100 text-green-800' :
+                        member.status === 'Inactive' ? 'bg-red-100 text-red-800' :
+                        'bg-yellow-100 text-yellow-800'}`}
+                    >
+                      {member.status}
+                    </span>
+                  </td>
+                  <td className="py-3 px-4 space-x-2">
+                    <button
+                      onClick={() => handleEdit(member)}
+                      className="text-blue-600 hover:text-blue-800 font-medium"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(member.id)}
+                      className="text-red-600 hover:text-red-800 font-medium"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="text-gray-600">No members found. Add a new member above!</p>
+      )}
+    </div>
+  );
+};
+
+// --- Event Management Component ---
+const EventManagement = () => {
+  const { db, userId, showAppNotification } = useContext(FirebaseContext);
+  const [events, setEvents] = useState([]);
+  const [newEvent, setNewEvent] = useState({
+    name: '',
+    date: '',
+    time: '',
+    location: '',
+    description: '',
+    attendees: [] // Array to store attendee IDs/names
+  });
+  const [editingEventId, setEditingEventId] = useState(null);
+  const [showAttendanceModal, setShowAttendanceModal] = useState(false);
+  const [currentEventForAttendance, setCurrentEventForAttendance] = useState(null);
+  const [members, setMembers] = useState([]); // To select attendees
+
+  // Fetch events from Firestore
+  useEffect(() => {
+    if (!db || !userId) return;
+
+    const eventsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/events`);
+    const unsubscribe = onSnapshot(eventsCollectionRef, (snapshot) => {
+      const eventsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setEvents(eventsData.sort((a, b) => new Date(a.date) - new Date(b.date))); // Sort by date
+    }, (error) => {
+      console.error("Error fetching events:", error);
+      showAppNotification(`Error loading events: ${error.message}`);
+    });
+
+    const membersCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/members`);
+    const unsubscribeMembers = onSnapshot(membersCollectionRef, (snapshot) => {
+      const membersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setMembers(membersData);
+    }, (error) => {
+      console.error("Error fetching members for attendance:", error);
+      showAppNotification(`Error loading members for attendance: ${error.message}`);
+    });
+
+    return () => {
+      unsubscribe();
+      unsubscribeMembers();
+    };
+  }, [db, userId, showAppNotification]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setNewEvent(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!db || !userId) {
+      showAppNotification("Database not ready. Please try again.");
+      return;
+    }
+
+    try {
+      if (editingEventId) {
+        // Update existing event
+        const eventDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/events`, editingEventId);
+        await updateDoc(eventDocRef, newEvent);
+        showAppNotification("Event updated successfully!");
+        setEditingEventId(null);
+      } else {
+        // Add new event
+        const eventsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/events`);
+        await addDoc(eventsCollectionRef, {
+          ...newEvent,
+          createdAt: new Date().toISOString()
+        });
+        showAppNotification("Event added successfully!");
+      }
+      // Reset form
+      setNewEvent({ name: '', date: '', time: '', location: '', description: '', attendees: [] });
+    } catch (error) {
+      console.error("Error adding/updating event:", error);
+      showAppNotification(`Error: ${error.message}`);
+    }
+  };
+
+  const handleEdit = (event) => {
+    setNewEvent(event);
+    setEditingEventId(event.id);
+  };
+
+  const handleDelete = async (eventId) => {
+    if (!db || !userId) return;
+    if (window.confirm("Are you sure you want to delete this event?")) {
+      try {
+        const eventDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/events`, eventId);
+        await deleteDoc(eventDocRef);
+        showAppNotification("Event deleted successfully!");
+      } catch (error) {
+        console.error("Error deleting event:", error);
+        showAppNotification(`Error: ${error.message}`);
+      }
+    }
+  };
+
+  const handleOpenAttendanceModal = (event) => {
+    setCurrentEventForAttendance(event);
+    setShowAttendanceModal(true);
+  };
+
+  const handleSaveAttendance = async (eventId, updatedAttendees) => {
+    if (!db || !userId) return;
+    try {
+      const eventDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/events`, eventId);
+      await updateDoc(eventDocRef, { attendees: updatedAttendees });
+      showAppNotification("Attendance updated successfully!");
+      setShowAttendanceModal(false);
+      setCurrentEventForAttendance(null);
+    } catch (error) {
+      console.error("Error updating attendance:", error);
+      showAppNotification(`Error updating attendance: ${error.message}`);
+    }
+  };
+
+  return (
+    <div className="p-6 bg-white rounded-lg shadow-xl">
+      <h2 className="text-3xl font-bold text-gray-800 mb-6">Event Management</h2>
+
+      {/* Add/Edit Event Form */}
+      <div className="bg-blue-50 p-6 rounded-lg shadow-inner mb-8">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">{editingEventId ? 'Edit Event' : 'Create New Event'}</h3>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input
+            type="text"
+            name="name"
+            placeholder="Event Name"
+            value={newEvent.name}
+            onChange={handleInputChange}
+            required
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="date"
+            name="date"
+            value={newEvent.date}
+            onChange={handleInputChange}
+            required
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="time"
+            name="time"
+            value={newEvent.time}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="text"
+            name="location"
+            placeholder="Location"
+            value={newEvent.location}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <textarea
+            name="description"
+            placeholder="Event Description"
+            value={newEvent.description}
+            onChange={handleInputChange}
+            rows="3"
+            className="p-3 border border-gray-300 rounded-lg col-span-1 md:col-span-2 focus:ring-blue-500 focus:border-blue-500"
+          ></textarea>
+          <div className="col-span-1 md:col-span-2 flex justify-end space-x-3">
+            <button
+              type="submit"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200"
+            >
+              {editingEventId ? 'Update Event' : 'Create Event'}
+            </button>
+            {editingEventId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingEventId(null);
+                  setNewEvent({ name: '', date: '', time: '', location: '', description: '', attendees: [] });
+                }}
+                className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200"
+              >
+                Cancel Edit
+              </button>
+            )}
+          </div>
+        </form>
+      </div>
+
+      {/* Event List */}
+      <h3 className="text-2xl font-semibold text-gray-800 mb-4">Upcoming Events</h3>
+      {events.length > 0 ? (
+        <div className="overflow-x-auto">
+          <table className="min-w-full bg-white rounded-lg shadow-md">
+            <thead className="bg-blue-50">
+              <tr>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Event Name</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Date & Time</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Location</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Attendees</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {events.map(event => (
+                <tr key={event.id} className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+                  <td className="py-3 px-4 text-gray-800 font-medium">{event.name}</td>
+                  <td className="py-3 px-4 text-gray-600">
+                    {new Date(event.date).toLocaleDateString()} at {event.time}
+                  </td>
+                  <td className="py-3 px-4 text-gray-600">{event.location}</td>
+                  <td className="py-3 px-4 text-gray-600">
+                    {event.attendees ? event.attendees.length : 0}
+                    <button
+                      onClick={() => handleOpenAttendanceModal(event)}
+                      className="ml-2 text-blue-600 hover:text-blue-800 font-medium text-sm"
+                    >
+                      (Manage)
+                    </button>
+                  </td>
+                  <td className="py-3 px-4 space-x-2">
+                    <button
+                      onClick={() => handleEdit(event)}
+                      className="text-blue-600 hover:text-blue-800 font-medium"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(event.id)}
+                      className="text-red-600 hover:text-red-800 font-medium"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="text-gray-600">No events scheduled. Create a new event above!</p>
+      )}
+
+      {/* Attendance Modal */}
+      {showAttendanceModal && currentEventForAttendance && (
+        <AttendanceModal
+          event={currentEventForAttendance}
+          members={members}
+          onClose={() => setShowAttendanceModal(false)}
+          onSave={handleSaveAttendance}
+        />
+      )}
+    </div>
+  );
+};
+
+// --- Attendance Modal Component ---
+const AttendanceModal = ({ event, members, onClose, onSave }) => {
+  const [selectedAttendees, setSelectedAttendees] = useState(event.attendees || []);
+  const [filterMembersText, setFilterMembersText] = useState('');
+
+  const handleAttendeeToggle = (memberId) => {
+    setSelectedAttendees(prev =>
+      prev.includes(memberId)
+        ? prev.filter(id => id !== memberId)
+        : [...prev, memberId]
+    );
+  };
+
+  const filteredMembers = members.filter(member =>
+    member.name.toLowerCase().includes(filterMembersText.toLowerCase())
+  );
+
+  return (
+    <div className="fixed inset-0 bg-gray-600 bg-opacity-75 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <h3 className="text-2xl font-bold text-gray-800 mb-4">Manage Attendance for "{event.name}"</h3>
+        <input
+          type="text"
+          placeholder="Search members to add..."
+          value={filterMembersText}
+          onChange={(e) => setFilterMembersText(e.target.value)}
+          className="p-3 border border-gray-300 rounded-lg w-full mb-4 focus:ring-blue-500 focus:border-blue-500"
+        />
+        <div className="max-h-60 overflow-y-auto border border-gray-200 rounded-lg p-3 mb-4">
+          {filteredMembers.length > 0 ? (
+            filteredMembers.map(member => (
+              <div key={member.id} className="flex items-center justify-between py-2 border-b last:border-b-0">
+                <span className="text-gray-800">{member.name}</span>
+                <input
+                  type="checkbox"
+                  checked={selectedAttendees.includes(member.id)}
+                  onChange={() => handleAttendeeToggle(member.id)}
+                  className="form-checkbox h-5 w-5 text-blue-600 rounded"
+                />
+              </div>
+            ))
+          ) : (
+            <p className="text-gray-600 text-sm">No members found or added yet.</p>
+          )}
+        </div>
+        <div className="flex justify-end space-x-3">
+          <button
+            onClick={onClose}
+            className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors duration-200"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => onSave(event.id, selectedAttendees)}
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors duration-200"
+          >
+            Save Attendance
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Group Management Component ---
+const GroupManagement = () => {
+  const { db, userId, showAppNotification } = useContext(FirebaseContext);
+  const [groups, setGroups] = useState([]);
+  const [newGroup, setNewGroup] = useState({ name: '', description: '', members: [] });
+  const [editingGroupId, setEditingGroupId] = useState(null);
+  const [showGroupMembersModal, setShowGroupMembersModal] = useState(false);
+  const [currentGroupForMembers, setCurrentGroupForMembers] = useState(null);
+  const [members, setMembers] = useState([]); // To select group members
+
+  // Fetch groups and members from Firestore
+  useEffect(() => {
+    if (!db || !userId) return;
+
+    const groupsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/groups`);
+    const unsubscribeGroups = onSnapshot(groupsCollectionRef, (snapshot) => {
+      const groupsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setGroups(groupsData);
+    }, (error) => {
+      console.error("Error fetching groups:", error);
+      showAppNotification(`Error loading groups: ${error.message}`);
+    });
+
+    const membersCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/members`);
+    const unsubscribeMembers = onSnapshot(membersCollectionRef, (snapshot) => {
+      const membersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setMembers(membersData);
+    }, (error) => {
+      console.error("Error fetching members for groups:", error);
+      showAppNotification(`Error loading members for groups: ${error.message}`);
+    });
+
+    return () => {
+      unsubscribeGroups();
+      unsubscribeMembers();
+    };
+  }, [db, userId, showAppNotification]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setNewGroup(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!db || !userId) {
+      showAppNotification("Database not ready. Please try again.");
+      return;
+    }
+
+    try {
+      if (editingGroupId) {
+        const groupDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/groups`, editingGroupId);
+        await updateDoc(groupDocRef, newGroup);
+        showAppNotification("Group updated successfully!");
+        setEditingGroupId(null);
+      } else {
+        const groupsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/groups`);
+        await addDoc(groupsCollectionRef, {
+          ...newGroup,
+          createdAt: new Date().toISOString()
+        });
+        showAppNotification("Group added successfully!");
+      }
+      setNewGroup({ name: '', description: '', members: [] });
+    } catch (error) {
+      console.error("Error adding/updating group:", error);
+      showAppNotification(`Error: ${error.message}`);
+    }
+  };
+
+  const handleEdit = (group) => {
+    setNewGroup(group);
+    setEditingGroupId(group.id);
+  };
+
+  const handleDelete = async (groupId) => {
+    if (!db || !userId) return;
+    if (window.confirm("Are you sure you want to delete this group?")) {
+      try {
+        const groupDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/groups`, groupId);
+        await deleteDoc(groupDocRef);
+        showAppNotification("Group deleted successfully!");
+      } catch (error) {
+        console.error("Error deleting group:", error);
+        showAppNotification(`Error: ${error.message}`);
+      }
+    }
+  };
+
+  const handleOpenGroupMembersModal = (group) => {
+    setCurrentGroupForMembers(group);
+    setShowGroupMembersModal(true);
+  };
+
+  const handleSaveGroupMembers = async (groupId, updatedMembers) => {
+    if (!db || !userId) return;
+    try {
+      const groupDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/groups`, groupId);
+      await updateDoc(groupDocRef, { members: updatedMembers });
+      showAppNotification("Group members updated successfully!");
+      setShowGroupMembersModal(false);
+      setCurrentGroupForMembers(null);
+    } catch (error) {
+      console.error("Error updating group members:", error);
+      showAppNotification(`Error updating group members: ${error.message}`);
+    }
+  };
+
+  return (
+    <div className="p-6 bg-white rounded-lg shadow-xl">
+      <h2 className="text-3xl font-bold text-gray-800 mb-6">Group Management</h2>
+
+      {/* Add/Edit Group Form */}
+      <div className="bg-blue-50 p-6 rounded-lg shadow-inner mb-8">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">{editingGroupId ? 'Edit Group' : 'Create New Group'}</h3>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input
+            type="text"
+            name="name"
+            placeholder="Group Name (e.g., Youth Ministry, Small Group Alpha)"
+            value={newGroup.name}
+            onChange={handleInputChange}
+            required
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 col-span-1 md:col-span-2"
+          />
+          <textarea
+            name="description"
+            placeholder="Group Description"
+            value={newGroup.description}
+            onChange={handleInputChange}
+            rows="3"
+            className="p-3 border border-gray-300 rounded-lg col-span-1 md:col-span-2 focus:ring-blue-500 focus:border-blue-500"
+          ></textarea>
+          <div className="col-span-1 md:col-span-2 flex justify-end space-x-3">
+            <button
+              type="submit"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200"
+            >
+              {editingGroupId ? 'Update Group' : 'Create Group'}
+            </button>
+            {editingGroupId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingGroupId(null);
+                  setNewGroup({ name: '', description: '', members: [] });
+                }}
+                className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200"
+              >
+                Cancel Edit
+              </button>
+            )}
+          </div>
+        </form>
+      </div>
+
+      {/* Group List */}
+      <h3 className="text-2xl font-semibold text-gray-800 mb-4">Existing Groups</h3>
+      {groups.length > 0 ? (
+        <div className="overflow-x-auto">
+          <table className="min-w-full bg-white rounded-lg shadow-md">
+            <thead className="bg-blue-50">
+              <tr>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Group Name</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Description</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Members</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map(group => (
+                <tr key={group.id} className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+                  <td className="py-3 px-4 text-gray-800 font-medium">{group.name}</td>
+                  <td className="py-3 px-4 text-gray-600 truncate max-w-xs">{group.description}</td>
+                  <td className="py-3 px-4 text-gray-600">
+                    {group.members ? group.members.length : 0}
+                    <button
+                      onClick={() => handleOpenGroupMembersModal(group)}
+                      className="ml-2 text-blue-600 hover:text-blue-800 font-medium text-sm"
+                    >
+                      (Manage)
+                    </button>
+                  </td>
+                  <td className="py-3 px-4 space-x-2">
+                    <button
+                      onClick={() => handleEdit(group)}
+                      className="text-blue-600 hover:text-blue-800 font-medium"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(group.id)}
+                      className="text-red-600 hover:text-red-800 font-medium"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="text-gray-600">No groups created. Create a new group above!</p>
+      )}
+
+      {/* Group Members Modal */}
+      {showGroupMembersModal && currentGroupForMembers && (
+        <GroupMembersModal
+          group={currentGroupForMembers}
+          members={members}
+          onClose={() => setShowGroupMembersModal(false)}
+          onSave={handleSaveGroupMembers}
+        />
+      )}
+    </div>
+  );
+};
+
+// --- Group Members Modal Component ---
+const GroupMembersModal = ({ group, members, onClose, onSave }) => {
+  const [selectedGroupMembers, setSelectedGroupMembers] = useState(group.members || []);
+  const [filterMembersText, setFilterMembersText] = useState('');
+
+  const handleMemberToggle = (memberId) => {
+    setSelectedGroupMembers(prev =>
+      prev.includes(memberId)
+        ? prev.filter(id => id !== memberId)
+        : [...prev, memberId]
+    );
+  };
+
+  const filteredMembers = members.filter(member =>
+    member.name.toLowerCase().includes(filterMembersText.toLowerCase())
+  );
+
+  return (
+    <div className="fixed inset-0 bg-gray-600 bg-opacity-75 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <h3 className="text-2xl font-bold text-gray-800 mb-4">Manage Members for "{group.name}"</h3>
+        <input
+          type="text"
+          placeholder="Search members to add..."
+          value={filterMembersText}
+          onChange={(e) => setFilterMembersText(e.target.value)}
+          className="p-3 border border-gray-300 rounded-lg w-full mb-4 focus:ring-blue-500 focus:border-blue-500"
+        />
+        <div className="max-h-60 overflow-y-auto border border-gray-200 rounded-lg p-3 mb-4">
+          {filteredMembers.length > 0 ? (
+            filteredMembers.map(member => (
+              <div key={member.id} className="flex items-center justify-between py-2 border-b last:border-b-0">
+                <span className="text-gray-800">{member.name}</span>
+                <input
+                  type="checkbox"
+                  checked={selectedGroupMembers.includes(member.id)}
+                  onChange={() => handleMemberToggle(member.id)}
+                  className="form-checkbox h-5 w-5 text-blue-600 rounded"
+                />
+              </div>
+            ))
+          ) : (
+            <p className="text-gray-600 text-sm">No members found or added yet.</p>
+          )}
+        </div>
+        <div className="flex justify-end space-x-3">
+          <button
+            onClick={onClose}
+            className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors duration-200"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => onSave(group.id, selectedGroupMembers)}
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors duration-200"
+          >
+            Save Members
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Giving Management Component ---
+const GivingManagement = () => {
+  const { db, userId, showAppNotification } = useContext(FirebaseContext);
+  const [donations, setDonations] = useState([]);
+  const [newDonation, setNewDonation] = useState({ donorName: '', amount: '', date: '', method: 'Cash', notes: '' });
+  const [editingDonationId, setEditingDonationId] = useState(null);
+
+  // Fetch donations from Firestore
+  useEffect(() => {
+    if (!db || !userId) return;
+
+    const donationsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/donations`);
+    const unsubscribe = onSnapshot(donationsCollectionRef, (snapshot) => {
+      const donationsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setDonations(donationsData.sort((a, b) => new Date(b.date) - new Date(a.date))); // Sort by date descending
+    }, (error) => {
+      console.error("Error fetching donations:", error);
+      showAppNotification(`Error loading donations: ${error.message}`);
+    });
+
+    return () => unsubscribe();
+  }, [db, userId, showAppNotification]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setNewDonation(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!db || !userId) {
+      showAppNotification("Database not ready. Please try again.");
+      return;
+    }
+    const amountNum = parseFloat(newDonation.amount);
+    if (isNaN(amountNum) || amountNum <= 0) {
+      showAppNotification("Please enter a valid positive amount.");
+      return;
+    }
+
+    try {
+      if (editingDonationId) {
+        const donationDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/donations`, editingDonationId);
+        await updateDoc(donationDocRef, { ...newDonation, amount: amountNum });
+        showAppNotification("Donation updated successfully!");
+        setEditingDonationId(null);
+      } else {
+        const donationsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/donations`);
+        await addDoc(donationsCollectionRef, {
+          ...newDonation,
+          amount: amountNum,
+          createdAt: new Date().toISOString()
+        });
+        showAppNotification("Donation recorded successfully!");
+      }
+      setNewDonation({ donorName: '', amount: '', date: '', method: 'Cash', notes: '' });
+    } catch (error) {
+      console.error("Error recording/updating donation:", error);
+      showAppNotification(`Error: ${error.message}`);
+    }
+  };
+
+  const handleEdit = (donation) => {
+    setNewDonation(donation);
+    setEditingDonationId(donation.id);
+  };
+
+  const handleDelete = async (donationId) => {
+    if (!db || !userId) return;
+    if (window.confirm("Are you sure you want to delete this donation record?")) {
+      try {
+        const donationDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/donations`, donationId);
+        await deleteDoc(donationDocRef);
+        showAppNotification("Donation record deleted successfully!");
+      } catch (error) {
+        console.error("Error deleting donation:", error);
+        showAppNotification(`Error: ${error.message}`);
+      }
+    }
+  };
+
+  return (
+    <div className="p-6 bg-white rounded-lg shadow-xl">
+      <h2 className="text-3xl font-bold text-gray-800 mb-6">Giving Management</h2>
+
+      {/* Record Donation Form */}
+      <div className="bg-blue-50 p-6 rounded-lg shadow-inner mb-8">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">{editingDonationId ? 'Edit Donation' : 'Record New Donation'}</h3>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input
+            type="text"
+            name="donorName"
+            placeholder="Donor Name"
+            value={newDonation.donorName}
+            onChange={handleInputChange}
+            required
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="number"
+            name="amount"
+            placeholder="Amount (AED)"
+            value={newDonation.amount}
+            onChange={handleInputChange}
+            required
+            min="0.01"
+            step="0.01"
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <input
+            type="date"
+            name="date"
+            value={newDonation.date}
+            onChange={handleInputChange}
+            required
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          />
+          <select
+            name="method"
+            value={newDonation.method}
+            onChange={handleInputChange}
+            className="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+          >
+            <option value="Cash">Cash</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Online">Online</option>
+            <option value="Cheque">Cheque</option>
+          </select>
+          <textarea
+            name="notes"
+            placeholder="Notes (e.g., for specific ministry, recurring)"
+            value={newDonation.notes}
+            onChange={handleInputChange}
+            rows="3"
+            className="p-3 border border-gray-300 rounded-lg col-span-1 md:col-span-2 focus:ring-blue-500 focus:border-blue-500"
+          ></textarea>
+          <div className="col-span-1 md:col-span-2 flex justify-end space-x-3">
+            <button
+              type="submit"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200"
+            >
+              {editingDonationId ? 'Update Donation' : 'Record Donation'}
+            </button>
+            {editingDonationId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingDonationId(null);
+                  setNewDonation({ donorName: '', amount: '', date: '', method: 'Cash', notes: '' });
+                }}
+                className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200"
+              >
+                Cancel Edit
+              </button>
+            )}
+          </div>
+        </form>
+      </div>
+
+      {/* Donation List */}
+      <h3 className="text-2xl font-semibold text-gray-800 mb-4">Donation History</h3>
+      {donations.length > 0 ? (
+        <div className="overflow-x-auto">
+          <table className="min-w-full bg-white rounded-lg shadow-md">
+            <thead className="bg-blue-50">
+              <tr>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Donor</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Amount (AED)</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Date</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Method</th>
+                <th className="py-3 px-4 text-left text-sm font-medium text-gray-600">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {donations.map(donation => (
+                <tr key={donation.id} className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+                  <td className="py-3 px-4 text-gray-800 font-medium">{donation.donorName}</td>
+                  <td className="py-3 px-4 text-gray-600">{donation.amount.toFixed(2)}</td>
+                  <td className="py-3 px-4 text-gray-600">{new Date(donation.date).toLocaleDateString()}</td>
+                  <td className="py-3 px-4 text-gray-600">{donation.method}</td>
+                  <td className="py-3 px-4 space-x-2">
+                    <button
+                      onClick={() => handleEdit(donation)}
+                      className="text-blue-600 hover:text-blue-800 font-medium"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(donation.id)}
+                      className="text-red-600 hover:text-red-800 font-medium"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="text-gray-600">No donations recorded yet. Record a new donation above!</p>
+      )}
+    </div>
+  );
+};
+
+// --- Communication Tools Component ---
+const CommunicationTools = () => {
+  const { db, userId, showAppNotification } = useContext(FirebaseContext);
+  const [message, setMessage] = useState('');
+  const [members, setMembers] = useState([]);
+  const [groups, setGroups] = useState([]);
+  const [selectedRecipientType, setSelectedRecipientType] = useState('all'); // 'all', 'group', 'individual'
+  const [selectedRecipientId, setSelectedRecipientId] = useState(''); // Group ID or Member ID
+
+  useEffect(() => {
+    if (!db || !userId) return;
+
+    const membersCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/members`);
+    const unsubscribeMembers = onSnapshot(membersCollectionRef, (snapshot) => {
+      setMembers(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+    }, (error) => {
+      console.error("Error fetching members for communication:", error);
+      showAppNotification(`Error loading members for communication: ${error.message}`);
+    });
+
+    const groupsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/groups`);
+    const unsubscribeGroups = onSnapshot(groupsCollectionRef, (snapshot) => {
+      setGroups(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+    }, (error) => {
+      console.error("Error fetching groups for communication:", error);
+      showAppNotification(`Error loading groups for communication: ${error.message}`);
+    });
+
+    return () => {
+      unsubscribeMembers();
+      unsubscribeGroups();
+    };
+  }, [db, userId, showAppNotification]);
+
+  const handleSendMessage = async () => {
+    if (!message.trim()) {
+      showAppNotification("Message cannot be empty.");
+      return;
+    }
+
+    let recipients = [];
+    let recipientNames = '';
+
+    if (selectedRecipientType === 'all') {
+      recipients = members.map(m => ({ id: m.id, name: m.name, email: m.email, phone: m.phone }));
+      recipientNames = 'All Members';
+    } else if (selectedRecipientType === 'group' && selectedRecipientId) {
+      const group = groups.find(g => g.id === selectedRecipientId);
+      if (group && group.members) {
+        recipients = members.filter(m => group.members.includes(m.id)).map(m => ({ id: m.id, name: m.name, email: m.email, phone: m.phone }));
+        recipientNames = `Group: ${group.name}`;
+      }
+    } else if (selectedRecipientType === 'individual' && selectedRecipientId) {
+      const member = members.find(m => m.id === selectedRecipientId);
+      if (member) {
+        recipients = [{ id: member.id, name: member.name, email: member.email, phone: member.phone }];
+        recipientNames = `Individual: ${member.name}`;
+      }
+    }
+
+    if (recipients.length === 0) {
+      showAppNotification("No recipients selected or found.");
+      return;
+    }
+
+    // Simulate sending message (in a real app, this would involve a backend service)
+    console.log(`Simulating sending message to ${recipientNames}:`, message);
+    console.log("Recipients details:", recipients);
+
+    // Store a log of the sent message in Firestore (optional, for history)
+    if (db && userId) {
+      try {
+        const communicationsCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/communications`);
+        await addDoc(communicationsCollectionRef, {
+          message: message,
+          recipientType: selectedRecipientType,
+          recipientId: selectedRecipientId,
+          recipientNames: recipientNames,
+          timestamp: new Date().toISOString(),
+          simulated: true // Mark as simulated
+        });
+        showAppNotification(`Message simulated for ${recipients.length} recipients (${recipientNames})!`);
+        setMessage(''); // Clear message
+      } catch (error) {
+        console.error("Error logging communication:", error);
+        showAppNotification(`Error logging message: ${error.message}`);
+      }
+    } else {
+      showAppNotification(`Message simulated for ${recipients.length} recipients (${recipientNames})! (Database not ready for logging)`);
+      setMessage(''); // Clear message
+    }
+  };
+
+  return (
+    <div className="p-6 bg-white rounded-lg shadow-xl">
+      <h2 className="text-3xl font-bold text-gray-800 mb-6">Communication Tools</h2>
+
+      <div className="bg-blue-50 p-6 rounded-lg shadow-inner mb-8">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">Send a Message</h3>
+        <div className="mb-4">
+          <label htmlFor="recipientType" className="block text-gray-700 text-sm font-bold mb-2">Send To:</label>
+          <select
+            id="recipientType"
+            value={selectedRecipientType}
+            onChange={(e) => {
+              setSelectedRecipientType(e.target.value);
+              setSelectedRecipientId(''); // Reset selected recipient when type changes
+            }}
+            className="p-3 border border-gray-300 rounded-lg w-full focus:ring-blue-500 focus:border-blue-500"
+          >
+            <option value="all">All Members</option>
+            <option value="group">Specific Group</option>
+            <option value="individual">Individual Member</option>
+          </select>
+        </div>
+
+        {(selectedRecipientType === 'group' && groups.length > 0) && (
+          <div className="mb-4">
+            <label htmlFor="groupSelect" className="block text-gray-700 text-sm font-bold mb-2">Select Group:</label>
+            <select
+              id="groupSelect"
+              value={selectedRecipientId}
+              onChange={(e) => setSelectedRecipientId(e.target.value)}
+              className="p-3 border border-gray-300 rounded-lg w-full focus:ring-blue-500 focus:border-blue-500"
+            >
+              <option value="">-- Select a Group --</option>
+              {groups.map(group => (
+                <option key={group.id} value={group.id}>{group.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {(selectedRecipientType === 'individual' && members.length > 0) && (
+          <div className="mb-4">
+            <label htmlFor="memberSelect" className="block text-gray-700 text-sm font-bold mb-2">Select Member:</label>
+            <select
+              id="memberSelect"
+              value={selectedRecipientId}
+              onChange={(e) => setSelectedRecipientId(e.target.value)}
+              className="p-3 border border-gray-300 rounded-lg w-full focus:ring-blue-500 focus:border-blue-500"
+            >
+              <option value="">-- Select a Member --</option>
+              {members.map(member => (
+                <option key={member.id} value={member.id}>{member.name} ({member.email || member.phone})</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        <textarea
+          placeholder="Type your message here..."
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          rows="6"
+          className="p-3 border border-gray-300 rounded-lg w-full mb-4 focus:ring-blue-500 focus:border-blue-500"
+        ></textarea>
+        <button
+          onClick={handleSendMessage}
+          className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200 w-full"
+        >
+          Simulate Send Message
+        </button>
+        <p className="text-sm text-gray-500 mt-2 text-center">
+          (Note: This is a simulation. In a real application, this would integrate with email/SMS services.)
+        </p>
+      </div>
+
+      {/* Message History (Optional, could be added with another Firestore collection) */}
+      <div className="mt-8">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">Simulated Message Log</h3>
+        <p className="text-gray-600">
+          Future enhancement: Display a log of sent messages here by fetching from a 'communications' Firestore collection.
+        </p>
+      </div>
+    </div>
+  );
+};
+
+// --- Child Check-in Component ---
+const ChildCheckIn = () => {
+  const { db, userId, showAppNotification } = useContext(FirebaseContext);
+  const [children, setChildren] = useState([]); // Assuming children are part of members, or a separate collection
+  const [filterText, setFilterText] = useState('');
+  const [selectedChild, setSelectedChild] = useState(null);
+  const [checkInStatus, setCheckInStatus] = useState({}); // { childId: 'checkedIn'/'checkedOut' }
+
+  // Fetch children (or members who are children) from Firestore
+  useEffect(() => {
+    if (!db || !userId) return;
+
+    // For simplicity, assuming members can be marked as 'child' or have 'childAllergies' field
+    // In a real system, you might have a separate 'children' collection or a 'role' field in members
+    const membersCollectionRef = collection(db, `artifacts/${__app_id}/users/${userId}/members`);
+    const unsubscribe = onSnapshot(membersCollectionRef, (snapshot) => {
+      const allMembers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      // Filter for members who might be children (e.g., if they have childAllergies or a specific tag)
+      const childrenData = allMembers.filter(m => m.childAllergies || m.ageGroup === 'Child'); // Example filter
+      setChildren(childrenData);
+
+      // Initialize check-in status from stored data if available
+      const storedStatus = JSON.parse(localStorage.getItem(`checkInStatus_${userId}`) || '{}');
+      setCheckInStatus(storedStatus);
+
+    }, (error) => {
+      console.error("Error fetching children for check-in:", error);
+      showAppNotification(`Error loading children: ${error.message}`);
+    });
+
+    return () => unsubscribe();
+  }, [db, userId, showAppNotification]);
+
+  // Save check-in status to local storage (for persistence across sessions in this demo)
+  useEffect(() => {
+    if (userId) {
+      localStorage.setItem(`checkInStatus_${userId}`, JSON.stringify(checkInStatus));
+    }
+  }, [checkInStatus, userId]);
+
+  const handleChildSelect = (child) => {
+    setSelectedChild(child);
+  };
+
+  const handleCheckIn = (childId) => {
+    setCheckInStatus(prev => ({ ...prev, [childId]: 'checkedIn' }));
+    showAppNotification(`${children.find(c => c.id === childId)?.name} checked IN!`);
+    setSelectedChild(null);
+  };
+
+  const handleCheckOut = (childId) => {
+    setCheckInStatus(prev => ({ ...prev, [childId]: 'checkedOut' }));
+    showAppNotification(`${children.find(c => c.id === childId)?.name} checked OUT!`);
+    setSelectedChild(null);
+  };
+
+  const filteredChildren = children.filter(child =>
+    child.name.toLowerCase().includes(filterText.toLowerCase())
+  );
+
+  return (
+    <div className="p-6 bg-white rounded-lg shadow-xl">
+      <h2 className="text-3xl font-bold text-gray-800 mb-6">Child Check-in</h2>
+
+      <div className="bg-blue-50 p-6 rounded-lg shadow-inner mb-8">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">Check-in/Check-out</h3>
+        <input
+          type="text"
+          placeholder="Search child by name..."
+          value={filterText}
+          onChange={(e) => setFilterText(e.target.value)}
+          className="p-3 border border-gray-300 rounded-lg w-full mb-4 focus:ring-blue-500 focus:border-blue-500"
+        />
+
+        {filterText && filteredChildren.length > 0 && (
+          <div className="mb-4 max-h-40 overflow-y-auto border border-gray-200 rounded-lg">
+            {filteredChildren.map(child => (
+              <button
+                key={child.id}
+                onClick={() => handleChildSelect(child)}
+                className="block w-full text-left p-3 hover:bg-blue-100 transition-colors duration-150 border-b last:border-b-0"
+              >
+                {child.name} {child.childAllergies && <span className="text-red-500 text-xs">(Allergies: {child.childAllergies})</span>}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {selectedChild && (
+          <div className="mt-4 p-4 bg-white border border-blue-200 rounded-lg shadow-sm">
+            <p className="text-lg font-semibold text-gray-800 mb-2">Selected Child: {selectedChild.name}</p>
+            {selectedChild.childAllergies && (
+              <p className="text-red-600 font-medium mb-2">Allergies: {selectedChild.childAllergies}</p>
+            )}
+            <p className="text-gray-600 mb-4">Current Status:
+              <span className={`ml-2 px-2 py-1 rounded-full text-sm font-semibold
+                ${checkInStatus[selectedChild.id] === 'checkedIn' ? 'bg-green-100 text-green-800' :
+                  checkInStatus[selectedChild.id] === 'checkedOut' ? 'bg-red-100 text-red-800' :
+                  'bg-gray-100 text-gray-800'}`}
+              >
+                {checkInStatus[selectedChild.id] || 'Not Checked In/Out'}
+              </span>
+            </p>
+            <div className="flex space-x-3">
+              <button
+                onClick={() => handleCheckIn(selectedChild.id)}
+                className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200 flex-grow"
+              >
+                Check In
+              </button>
+              <button
+                onClick={() => handleCheckOut(selectedChild.id)}
+                className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-200 flex-grow"
+              >
+                Check Out
+              </button>
+            </div>
+          </div>
+        )}
+
+        {!filterText && children.length === 0 && (
+          <p className="text-gray-600">No children records found. Add members with child details in "People" section.</p>
+        )}
+      </div>
+
+      <div className="mt-8">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-4">Currently Checked-In Children</h3>
+        {children.filter(c => checkInStatus[c.id] === 'checkedIn').length > 0 ? (
+          <ul className="space-y-3">
+            {children.filter(c => checkInStatus[c.id] === 'checkedIn').map(child => (
+              <li key={child.id} className="bg-white p-4 rounded-lg shadow-sm border border-blue-200 flex justify-between items-center">
+                <div>
+                  <p className="font-semibold text-blue-700">{child.name}</p>
+                  {child.childAllergies && <p className="text-red-500 text-sm">Allergies: {child.childAllergies}</p>}
+                </div>
+                <button
+                  onClick={() => handleCheckOut(child.id)}
+                  className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors duration-200"
+                >
+                  Check Out
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-gray-600">No children currently checked in.</p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default App;

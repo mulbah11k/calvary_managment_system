@@ -1,0 +1,7 @@
+#!/home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python
+import sys
+from coverage.cmdline import main
+if __name__ == '__main__':
+    if sys.argv[0].endswith('.exe'):
+        sys.argv[0] = sys.argv[0][:-4]
+    sys.exit(main())

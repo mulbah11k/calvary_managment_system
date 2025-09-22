@@ -1,0 +1,572 @@
+2025-05-29 08:52:44,892 DEBUG cd calvary-inc && python3 -m venv env
+2025-05-29 08:52:49,669 DEBUG cd calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade pip
+2025-05-29 08:52:52,742 DEBUG cd calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet wheel
+2025-05-29 08:52:57,007 LOG Getting frappe
+2025-05-29 08:52:57,007 DEBUG cd calvary-inc/apps && git clone https://github.com/frappe/frappe.git --branch version-15 --depth 1 --origin upstream
+2025-05-29 08:53:05,452 LOG Installing frappe
+2025-05-29 08:53:05,455 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe 
+2025-05-29 08:54:22,175 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && yarn install --check-files
+2025-05-29 08:54:33,410 DEBUG cd calvary-inc && bench build
+2025-05-29 08:54:33,612 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench build
+2025-05-29 08:54:58,017 LOG setting up backups
+2025-05-29 08:54:58,039 LOG backups were set up
+2025-05-29 08:54:58,039 INFO Bench calvary-inc initialized
+2025-05-29 08:56:51,875 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench new-site calvary.local
+2025-05-29 08:58:36,971 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench get-app payments
+2025-05-29 08:58:38,204 LOG Getting payments
+2025-05-29 08:58:38,205 DEBUG cd ./apps && git clone https://github.com/frappe/payments.git  --depth 1 --origin upstream
+2025-05-29 08:58:40,556 LOG Installing payments
+2025-05-29 08:58:40,557 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments 
+2025-05-29 08:58:50,739 DEBUG bench build --app payments
+2025-05-29 08:58:50,970 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench build --app payments
+2025-05-29 08:59:00,414 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench get-app --branch version-15 erpnext
+2025-05-29 08:59:01,450 LOG Getting erpnext
+2025-05-29 08:59:01,450 DEBUG cd ./apps && git clone https://github.com/frappe/erpnext.git --branch version-15 --depth 1 --origin upstream
+2025-05-29 08:59:13,349 LOG Installing erpnext
+2025-05-29 08:59:13,349 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext 
+2025-05-29 08:59:25,064 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && yarn install --check-files
+2025-05-29 08:59:25,631 DEBUG bench build --app erpnext
+2025-05-29 08:59:25,828 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench build --app erpnext
+2025-05-29 09:01:09,922 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --resolve-deps
+2025-05-29 09:02:31,038 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --help
+2025-05-29 09:05:47,864 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local install-app payments
+2025-05-29 11:48:02,848 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local install-app erpnext
+2025-05-29 12:00:01,908 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-05-30 06:00:02,400 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-05-30 12:00:01,962 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-05-30 18:00:02,076 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-01 00:00:02,300 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-01 06:00:01,780 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-02 12:00:02,422 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-03 10:28:30,173 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local reinstall
+2025-06-03 10:30:44,384 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local install-app erpnext
+2025-06-03 10:34:13,221 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local add-to-host
+2025-06-03 10:34:31,104 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local add-to-hosts
+2025-06-03 10:34:55,539 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-06-03 10:34:56,060 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-06-03 10:34:56,067 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-06-03 10:34:56,083 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-06-03 10:34:56,096 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-06-03 12:00:01,996 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-03 12:17:59,114 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-06-03 12:17:59,524 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-06-03 12:17:59,533 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-06-03 12:17:59,583 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-06-03 12:17:59,602 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-06-03 14:10:25,253 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench set-config -g developer_mode 1
+2025-06-03 20:07:39,425 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-06-04 12:00:02,206 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-04 18:00:01,774 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-05 12:00:02,103 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-05 18:00:01,764 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-05 21:16:59,842 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench star
+2025-06-05 21:17:05,211 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-06-05 21:17:05,820 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-06-05 21:17:05,823 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-06-05 21:17:05,829 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-06-05 21:17:05,840 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-06-06 00:00:02,546 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-06 10:26:53,506 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench new-app calvary_church
+2025-06-06 10:26:53,513 LOG creating new app calvary_church
+2025-06-06 10:27:56,643 LOG Installing calvary_church
+2025-06-06 10:27:56,648 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/calvary_church 
+2025-06-06 10:28:01,428 DEBUG bench build --app calvary_church
+2025-06-06 10:28:01,666 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench build --app calvary_church
+2025-06-06 10:29:04,035 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local install-app calvary_church
+2025-06-06 10:40:07,059 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench export-fixtures
+2025-06-06 10:41:40,029 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local export-fixtures
+2025-06-06 10:48:59,830 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local make-doctype Church Member --module Calvary --custom=0 --app calvary_church
+2025-06-06 11:10:46,072 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-06-06 11:10:46,492 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-06-06 11:10:46,503 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-06-06 11:10:46,507 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-06-06 11:10:46,561 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-06-06 11:12:25,108 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local make-doctype Church Member --module Calvary --custom=0 --app calvary_church
+2025-06-06 11:57:11,504 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site calvary.local make-doctype Church Member --module Calvary --custom=0 --app calvary_church
+2025-06-06 11:58:33,371 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench new-doctype Church Member --module Calvary --custom=0 --app calvary_church --site calvary.local
+2025-06-06 12:00:02,332 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-06 18:00:01,879 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-07 04:01:10,596 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-06-07 04:01:10,996 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-06-07 04:01:11,024 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-06-07 04:01:11,040 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-06-07 04:01:11,071 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-06-07 06:00:01,883 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-07 16:11:03,342 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --site your_site_name make-doctype Church Member --module Calvary --custom=0 --app calvary_church
+2025-06-08 00:00:02,494 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-09 12:00:01,915 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-10 12:00:01,789 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-11 00:00:02,371 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-11 06:00:01,445 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-11 12:00:02,039 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-12 12:00:01,654 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-12 18:00:02,355 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-13 12:00:01,929 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-13 18:00:02,363 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-14 18:00:02,220 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-16 12:00:01,909 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-16 18:00:02,284 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-17 12:00:01,591 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-17 18:00:02,262 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-18 12:00:02,282 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-18 18:00:02,092 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-19 12:00:24,659 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-19 18:00:02,369 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-20 12:00:02,185 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-22 00:00:01,587 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-22 12:00:02,158 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-23 00:00:02,134 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-23 12:00:01,772 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-23 18:00:02,369 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-24 00:00:02,431 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-24 12:00:01,672 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-25 12:00:01,801 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-26 12:00:01,770 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-27 12:00:02,588 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-27 18:00:01,272 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-29 12:00:01,955 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-06-30 12:00:01,856 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-01 00:00:01,918 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-01 12:00:02,169 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-02 06:00:01,934 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-02 12:00:01,829 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-03 06:00:01,723 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-03 12:00:01,869 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-04 00:00:01,995 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-04 06:00:01,689 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-04 12:00:02,274 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-06 00:00:01,482 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-06 06:00:01,465 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-07 00:00:02,273 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-07 12:00:02,283 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-08 06:00:02,083 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-08 12:00:01,635 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-09 12:00:02,081 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-10 12:00:02,661 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-11 12:00:01,727 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-12 00:00:01,949 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-12 12:00:01,807 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-12 18:00:01,972 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-13 00:00:01,958 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-13 12:00:01,798 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-13 18:00:01,772 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-14 12:00:01,987 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-15 12:00:02,260 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-16 00:00:02,205 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-16 12:00:01,592 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-17 18:00:01,734 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-18 00:00:01,574 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-18 12:00:02,852 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-20 00:00:02,585 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-21 00:00:01,898 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-21 09:13:02,466 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-07-21 09:13:02,968 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-07-21 09:13:02,976 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-07-21 09:13:02,992 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-07-21 09:13:03,038 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-07-21 11:17:19,989 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-07-21 11:17:55,001 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-07-21 12:00:02,048 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-22 12:00:02,146 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-22 18:00:01,763 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-22 22:40:55,609 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-07-22 22:40:56,144 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-07-22 22:40:56,160 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-07-22 22:40:56,160 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-07-22 22:40:56,169 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-07-23 12:00:01,683 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-24 12:00:02,334 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-25 00:00:02,649 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-26 12:00:01,295 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-27 00:00:01,573 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-29 00:00:01,664 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-29 12:00:01,714 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-30 00:00:02,002 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-30 12:00:02,250 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-31 06:00:02,340 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-07-31 12:00:02,310 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-01 06:00:02,044 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-01 12:00:02,158 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-02 18:00:02,960 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-03 18:00:01,846 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-04 00:00:01,861 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-04 12:00:03,031 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-04 18:00:01,545 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-05 12:00:01,748 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-06 06:00:02,249 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-06 12:00:02,340 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-07 06:00:02,213 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-07 12:00:02,038 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-08 00:00:02,024 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-08 12:00:02,197 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-08 18:00:02,228 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-09 10:43:46,395 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-08-09 10:43:47,039 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-08-09 10:43:47,043 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-08-09 10:43:47,073 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-08-09 10:43:47,090 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-08-09 12:00:02,161 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-10 06:00:02,228 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-10 12:00:02,290 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-11 06:00:02,166 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-11 12:00:02,478 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-12 06:00:01,278 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-12 12:00:01,641 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-12 14:14:49,018 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench start
+2025-08-12 14:14:49,390 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench serve --port 8000
+2025-08-12 14:14:49,395 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench worker
+2025-08-12 14:14:49,479 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench watch
+2025-08-12 14:14:49,487 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench schedule
+2025-08-12 15:05:01,166 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-08-12 15:05:01,602 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-08-12 15:05:01,604 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-08-12 15:05:01,627 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-08-12 15:05:01,637 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-08-13 09:26:05,361 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-08-13 09:26:05,972 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-08-13 09:26:05,982 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-08-13 09:26:06,000 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-08-13 09:26:06,023 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-08-13 12:00:01,584 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-14 06:00:02,138 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-14 12:00:01,862 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-14 18:00:02,511 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-16 00:00:02,331 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-16 06:00:01,549 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-16 12:00:01,610 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-16 18:00:09,023 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-17 00:00:01,411 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-17 18:00:01,762 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-18 06:00:01,970 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-18 12:00:02,402 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-19 12:00:02,075 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-20 06:00:01,502 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-20 12:00:02,213 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-21 08:59:44,034 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-08-21 08:59:44,656 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-08-21 08:59:44,657 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-08-21 08:59:44,693 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-08-21 08:59:44,695 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-08-21 12:00:02,153 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-22 00:00:01,920 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-22 06:00:01,416 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-22 12:00:02,447 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-24 09:13:34,123 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-08-24 09:13:34,820 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-08-24 09:13:34,869 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-08-24 09:13:34,880 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-08-24 09:13:34,886 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-08-24 12:00:02,002 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-24 18:00:02,094 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-25 00:00:02,059 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-26 00:00:01,922 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-26 12:00:01,745 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-27 12:00:02,091 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-28 12:00:02,097 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-29 08:56:21,058 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-08-29 08:56:21,749 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-08-29 08:56:21,757 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-08-29 08:56:21,784 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-08-29 08:56:21,820 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-08-29 09:15:01,084 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-08-29 12:00:01,460 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-30 12:00:02,039 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-08-31 12:00:01,599 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-01 12:00:02,233 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-02 00:00:01,810 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-02 06:00:02,178 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-02 09:47:33,556 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-02 09:47:34,110 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-02 09:47:34,129 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-02 09:47:34,178 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-02 09:47:34,186 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-02 12:00:02,225 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-02 12:39:15,861 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-02 12:39:16,510 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-02 12:39:16,523 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-02 12:39:16,551 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-02 12:39:16,551 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-03 11:05:54,238 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-03 11:05:54,805 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-03 11:05:54,818 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-03 11:05:54,839 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-03 11:05:54,842 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-03 12:00:01,956 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-04 11:49:42,267 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-04 11:57:21,021 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-04 11:57:21,477 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-04 11:57:21,480 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-04 11:57:21,517 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-04 11:57:21,532 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-04 12:00:02,086 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-05 09:29:35,438 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-05 09:29:36,161 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-05 09:29:36,176 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-05 09:29:36,188 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-05 09:29:36,217 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-05 11:00:50,524 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-05 11:00:51,089 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-05 11:00:51,123 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-05 11:00:51,133 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-05 11:00:51,135 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-05 12:00:01,771 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-06 18:00:01,393 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-07 00:00:02,129 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-07 14:44:03,444 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-07 14:44:04,142 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-07 14:44:04,146 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-07 14:44:04,154 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-07 14:44:04,175 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-07 14:45:33,652 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-07 14:45:34,391 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-07 14:45:34,395 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-07 14:45:34,404 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-07 14:45:34,425 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-07 14:49:26,100 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-07 14:49:26,776 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-07 14:49:26,815 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-07 14:49:26,917 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-07 14:49:26,926 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-07 15:53:04,669 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local set-config developer_mode 1
+2025-09-07 15:53:36,920 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-07 15:53:37,393 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-07 15:53:37,401 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-07 15:53:37,425 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-07 15:53:37,466 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-07 16:23:17,207 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local set-config developer_mode 1
+2025-09-07 16:24:01,771 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local clear-cache
+2025-09-07 16:26:17,567 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local export-fixtures
+2025-09-07 16:45:05,074 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-07 16:45:05,549 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-07 16:45:05,590 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-07 16:45:05,638 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-07 16:45:05,645 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-08 00:00:01,648 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-08 06:00:01,957 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-08 12:00:02,094 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-09 00:00:01,586 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-09 14:03:36,674 INFO /home/mulbahkolleh/.local/bin/bench update
+2025-09-09 14:03:39,358 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:03:54,595 WARNING /home/mulbahkolleh/.local/bin/bench update executed with exit code 1
+2025-09-09 14:10:46,616 INFO /home/mulbahkolleh/.local/bin/bench update --apps erpnext
+2025-09-09 14:10:48,621 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:11:01,893 WARNING /home/mulbahkolleh/.local/bin/bench update --apps erpnext executed with exit code 1
+2025-09-09 14:12:43,110 INFO /home/mulbahkolleh/.local/bin/bench update
+2025-09-09 14:12:44,644 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:12:58,010 WARNING /home/mulbahkolleh/.local/bin/bench update executed with exit code 1
+2025-09-09 14:13:19,231 INFO /home/mulbahkolleh/.local/bin/bench update --reset
+2025-09-09 14:13:24,137 LOG pulling frappe
+2025-09-09 14:13:24,137 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && git fetch --depth=1 --no-tags upstream version-15
+2025-09-09 14:13:25,844 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && git reset --hard upstream/version-15
+2025-09-09 14:13:26,064 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && git reflog expire --all
+2025-09-09 14:13:26,069 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && git gc --prune=all
+2025-09-09 14:13:26,401 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && find . -name "*.pyc" -delete
+2025-09-09 14:13:26,631 LOG pulling payments
+2025-09-09 14:13:26,632 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && git fetch --depth=1 --no-tags upstream develop
+2025-09-09 14:13:28,121 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && git reset --hard upstream/develop
+2025-09-09 14:13:28,137 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && git reflog expire --all
+2025-09-09 14:13:28,145 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && git gc --prune=all
+2025-09-09 14:13:28,227 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && find . -name "*.pyc" -delete
+2025-09-09 14:13:28,250 LOG pulling erpnext
+2025-09-09 14:13:28,250 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && git fetch --depth=1 --no-tags upstream version-15
+2025-09-09 14:13:31,255 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && git reset --hard upstream/version-15
+2025-09-09 14:13:31,386 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && git reflog expire --all
+2025-09-09 14:13:31,391 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && git gc --prune=all
+2025-09-09 14:13:31,836 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && find . -name "*.pyc" -delete
+2025-09-09 14:13:31,923 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade pip
+2025-09-09 14:13:35,502 LOG Installing frappe
+2025-09-09 14:13:35,504 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe 
+2025-09-09 14:13:48,298 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade coverage~=6.5.0 Faker~=18.10.1 pyngrok~=6.0.0 unittest-xml-reporting~=3.2.0 watchdog~=3.0.0 hypothesis~=6.77.0 responses==0.23.1 freezegun~=1.2.2 
+2025-09-09 14:13:59,478 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && yarn install --check-files
+2025-09-09 14:14:13,435 LOG Installing payments
+2025-09-09 14:14:13,435 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments 
+2025-09-09 14:14:17,394 LOG Installing calvary_church
+2025-09-09 14:14:17,395 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/calvary_church 
+2025-09-09 14:14:21,971 LOG Installing erpnext
+2025-09-09 14:14:21,972 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext 
+2025-09-09 14:14:29,647 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && yarn install --check-files
+2025-09-09 14:14:32,105 WARNING /home/mulbahkolleh/.local/bin/bench update --reset executed with exit code 1
+2025-09-09 14:15:46,339 INFO /home/mulbahkolleh/.local/bin/bench update --apps erpnext
+2025-09-09 14:15:48,250 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:16:01,863 WARNING /home/mulbahkolleh/.local/bin/bench update --apps erpnext executed with exit code 1
+2025-09-09 14:16:39,798 INFO /home/mulbahkolleh/.local/bin/bench update
+2025-09-09 14:16:41,497 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:16:54,526 WARNING /home/mulbahkolleh/.local/bin/bench update executed with exit code 1
+2025-09-09 14:18:46,044 INFO /home/mulbahkolleh/.local/bin/bench update
+2025-09-09 14:18:47,621 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:19:00,505 WARNING /home/mulbahkolleh/.local/bin/bench update executed with exit code 1
+2025-09-09 14:19:27,845 INFO /home/mulbahkolleh/.local/bin/bench update --reset
+2025-09-09 14:19:32,973 LOG pulling frappe
+2025-09-09 14:19:32,974 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && git fetch --depth=1 --no-tags upstream version-15
+2025-09-09 14:19:34,393 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && git reset --hard upstream/version-15
+2025-09-09 14:19:34,442 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && git reflog expire --all
+2025-09-09 14:19:34,452 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && git gc --prune=all
+2025-09-09 14:19:34,780 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && find . -name "*.pyc" -delete
+2025-09-09 14:19:34,912 LOG pulling payments
+2025-09-09 14:19:34,913 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && git fetch --depth=1 --no-tags upstream develop
+2025-09-09 14:19:36,474 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && git reset --hard upstream/develop
+2025-09-09 14:19:36,482 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && git reflog expire --all
+2025-09-09 14:19:36,490 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && git gc --prune=all
+2025-09-09 14:19:36,542 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments && find . -name "*.pyc" -delete
+2025-09-09 14:19:36,557 LOG pulling erpnext
+2025-09-09 14:19:36,557 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && git fetch --depth=1 --no-tags upstream version-15
+2025-09-09 14:19:37,987 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && git reset --hard upstream/version-15
+2025-09-09 14:19:38,028 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && git reflog expire --all
+2025-09-09 14:19:38,033 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && git gc --prune=all
+2025-09-09 14:19:38,312 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && find . -name "*.pyc" -delete
+2025-09-09 14:19:38,368 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade pip
+2025-09-09 14:19:40,042 LOG Installing frappe
+2025-09-09 14:19:40,045 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe 
+2025-09-09 14:19:44,157 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade coverage~=6.5.0 Faker~=18.10.1 pyngrok~=6.0.0 unittest-xml-reporting~=3.2.0 watchdog~=3.0.0 hypothesis~=6.77.0 responses==0.23.1 freezegun~=1.2.2 
+2025-09-09 14:19:48,372 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/frappe && yarn install --check-files
+2025-09-09 14:19:50,503 LOG Installing payments
+2025-09-09 14:19:50,503 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/payments 
+2025-09-09 14:19:54,170 LOG Installing calvary_church
+2025-09-09 14:19:54,171 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/calvary_church 
+2025-09-09 14:19:57,473 LOG Installing erpnext
+2025-09-09 14:19:57,473 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc && /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/env/bin/python -m pip install --quiet --upgrade -e /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext 
+2025-09-09 14:20:01,082 DEBUG cd /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/calvary-inc/apps/erpnext && yarn install --check-files
+2025-09-09 14:20:03,094 WARNING /home/mulbahkolleh/.local/bin/bench update --reset executed with exit code 1
+2025-09-09 14:20:23,263 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-09 14:20:23,886 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-09 14:20:23,887 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-09 14:20:23,906 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-09 14:20:23,922 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-09 14:20:53,352 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local migrate
+2025-09-09 14:33:18,577 INFO /home/mulbahkolleh/.local/bin/bench update
+2025-09-09 14:33:20,472 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:33:35,228 WARNING /home/mulbahkolleh/.local/bin/bench update executed with exit code 1
+2025-09-09 14:33:55,204 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local migrate
+2025-09-09 14:36:25,774 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local set-config developer_mode 1
+2025-09-09 14:36:40,917 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local migrate
+2025-09-09 14:36:48,707 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-09 14:36:49,159 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-09 14:36:49,181 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-09 14:36:49,220 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-09 14:36:49,230 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-09 14:36:53,595 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local migrate
+2025-09-09 14:38:34,116 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local mariadb
+2025-09-09 14:46:21,524 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local migrate
+2025-09-09 14:47:19,609 INFO /home/mulbahkolleh/.local/bin/bench update
+2025-09-09 14:47:21,195 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:47:37,034 WARNING /home/mulbahkolleh/.local/bin/bench update executed with exit code 1
+2025-09-09 14:48:09,523 INFO /home/mulbahkolleh/.local/bin/bench build
+2025-09-09 14:51:41,344 INFO /home/mulbahkolleh/.local/bin/bench update
+2025-09-09 14:51:42,935 WARNING shallow_clone is set in your bench config.
+However without passing the --reset flag, your repositories will be unshallowed.
+To avoid this, cancel this operation and run `bench update --reset`.
+
+Consider the consequences of `git reset --hard` on your apps before you run that.
+To avoid seeing this warning, set shallow_clone to false in your common_site_config.json
+		
+2025-09-09 14:51:51,596 WARNING /home/mulbahkolleh/.local/bin/bench update executed with exit code 1
+2025-09-09 14:51:57,340 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-09 14:51:57,792 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-09 14:51:57,801 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-09 14:51:57,860 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-09 14:51:57,870 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-09 14:53:24,500 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local get-config maintenance_mode
+2025-09-09 14:53:45,387 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local maintenance_mode
+2025-09-09 15:05:32,575 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-09 15:05:33,059 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-09 15:05:33,072 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-09 15:05:33,090 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-09 15:05:33,113 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-09 15:14:13,099 INFO /home/mulbahkolleh/.local/bin/bench --site calvary.local set-config developer_mode 1
+2025-09-10 12:00:01,522 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-11 12:00:01,668 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-11 12:31:23,265 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-11 12:31:23,668 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-11 12:31:23,670 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-11 12:31:23,724 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-11 12:31:23,730 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-12 00:00:01,967 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-12 12:00:02,230 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-13 00:00:02,234 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-13 12:00:01,832 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-13 15:36:25,505 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-13 15:36:26,085 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-13 15:36:26,097 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-13 15:36:26,132 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-13 15:36:26,153 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-14 00:00:02,248 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-14 06:00:01,657 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-14 18:00:02,156 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-15 06:00:01,328 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-15 12:00:01,619 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-16 12:00:02,142 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-17 12:00:01,918 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-18 00:00:01,997 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-18 11:54:58,092 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-18 11:54:58,552 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-18 11:54:58,562 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-18 11:54:58,568 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-18 11:54:58,576 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-18 12:00:01,477 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-18 13:21:12,096 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-18 13:21:12,725 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-18 13:21:12,740 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-18 13:21:12,755 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-18 13:21:12,756 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-19 12:00:02,262 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-20 12:00:01,697 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-20 18:00:02,263 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-22 12:00:01,617 INFO /home/mulbahkolleh/project/church_website/calvary-revival-church/my_church_project/venv/bin/bench --verbose --site all backup
+2025-09-22 13:31:24,187 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-22 13:31:24,907 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-22 13:31:24,949 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-22 13:31:24,953 INFO /home/mulbahkolleh/.local/bin/bench worker
+2025-09-22 13:31:24,954 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-22 14:19:36,019 INFO /home/mulbahkolleh/.local/bin/bench start
+2025-09-22 14:19:36,633 INFO /home/mulbahkolleh/.local/bin/bench watch
+2025-09-22 14:19:36,640 INFO /home/mulbahkolleh/.local/bin/bench schedule
+2025-09-22 14:19:36,670 INFO /home/mulbahkolleh/.local/bin/bench serve --port 8000
+2025-09-22 14:19:36,680 INFO /home/mulbahkolleh/.local/bin/bench worker
